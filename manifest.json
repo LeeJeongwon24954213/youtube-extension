@@ -1,0 +1,25 @@
+{
+    "manifest_version": 3,
+    "name": "Youtube Moment Marker",
+    "version": "1.2",
+    "description": "좋아요 버튼을 위로 밀어 특정 순간을 타임라인에 기록합니다.",
+    "permissions": [
+        "storage",
+        "activeTab"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "저장된 모먼트 확인"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.youtube.com/watch?v*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
